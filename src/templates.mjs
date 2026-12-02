@@ -244,18 +244,81 @@ function keyArtPicture(ctx, g, lang, { sizes, eager = false, cls = "" }) {
         </picture>`;
 }
 
-// One team member: round photo inside a spinning "stamp" ring that spells the
-// role, then the name and the role as tapes. The ring is decoration only.
+// ---------- team stamp ----------
+// Each photo sits in a round "rubber stamp": a thin band with a worn, notched
+// edge (like the logo) and the role running around it, split by the canyon
+// mountain from the marquee. Everything is computed here, so the page ships
+// plain SVG. Geometry is in a 200x200 viewBox.
+const RING = { out: 98, in: 82, text: 90, font: 9.5, adv: 0.6 * 9.5 + 2.2, icon: 20 };
+const MOUNTAIN_PATH = "M2 34 L10 18 L14 24 L20 8 L26 22 L32 14 L38 34 Z";
+const f1 = (n) => Math.round(n * 10) / 10;
+
+// Small seeded PRNG, so each person always gets the same worn edge.
+function rng(seedText) {
+  let a = [...seedText].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 2654435761), 1779033703) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// One rough circle: a soft wobble plus a few square bites and bumps, like the
+// notched border of the logo. `sign` +1 bites inward (outer edge), -1 outward.
+function roughCircle(rand, r, sign, notches, reverse) {
+  const N = 240, offs = new Array(N).fill(0);
+  const ph = [rand(), rand(), rand()].map((p) => p * Math.PI * 2);
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    offs[i] = 0.35 * Math.sin(3 * a + ph[0]) + 0.25 * Math.sin(7 * a + ph[1]) + 0.15 * Math.sin(13 * a + ph[2]);
+  }
+  for (let k = 0; k < notches; k++) {
+    const at = Math.floor(rand() * N), w = 2 + Math.floor(rand() * 4);
+    const bite = rand() < 0.65, depth = bite ? 1.2 + rand() * 1.6 : 0.8 + rand() * 0.7;
+    for (let j = 0; j < w; j++) offs[(at + j) % N] += (bite ? -depth : depth) * sign;
+  }
+  const pts = offs.map((o, i) => {
+    const a = (i / N) * Math.PI * 2;
+    return `${f1(100 + (r + o) * Math.cos(a))},${f1(100 + (r + o) * Math.sin(a))}`;
+  });
+  if (reverse) pts.reverse();
+  return `M${pts.join("L")}Z`;
+}
+
+// Role words and mountains laid out evenly around the text circle.
+function ringLabel(words, id) {
+  const C = 2 * Math.PI * RING.text;
+  const unit = words.reduce((s, w) => s + w.length * RING.adv + RING.icon, 0);
+  const reps = Math.max(1, Math.round(C / unit));
+  const k = C / (reps * unit);
+  let d = 0;
+  const texts = [], icons = [];
+  for (let r = 0; r < reps; r++) for (const w of words) {
+    const len = w.length * RING.adv * k;
+    texts.push(`<text><textPath href="#${id}" startOffset="${f1(d)}" textLength="${f1(len - 2.2 * k)}" lengthAdjust="spacing">${w}</textPath></text>`);
+    d += len;
+    const mid = d + (RING.icon * k) / 2, th = Math.PI + mid / RING.text;
+    const x = 100 + RING.text * Math.cos(th), y = 100 + RING.text * Math.sin(th);
+    icons.push(`<path d="${MOUNTAIN_PATH}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1((th * 180) / Math.PI + 90)}) scale(.27) translate(-20 -21)"/>`);
+    d += RING.icon * k;
+  }
+  return texts.join("") + icons.join("");
+}
+
+// One team member: round photo inside the stamp, then the name and the role
+// as tapes. The stamp is decoration only (the role is also plain text below).
 function teamMember(ctx, lang, m) {
   const role = m[lang];
-  const ringText = `${role.join(" · ").toUpperCase()}  ✦  `;
-  const reps = Math.max(2, Math.round(44 / ringText.length));
+  const id = `ring-${m.photo}`, rand = rng(m.photo);
+  const band = roughCircle(rand, RING.out, 1, 11, false) + roughCircle(rand, RING.in, -1, 6, true);
+  const r = RING.text;
   return `<li class="member${m.founder ? " member-founder" : ""}">
           <div class="member-badge">
             <svg class="member-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <defs><path id="ring-${m.photo}" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
-              <circle cx="100" cy="100" r="99"/>
-              <text><textPath href="#ring-${m.photo}" textLength="527" lengthAdjust="spacing">${ringText.repeat(reps)}</textPath></text>
+              <defs><path id="${id}" d="M100,100 m-${r},0 a${r},${r} 0 1,1 ${2 * r},0 a${r},${r} 0 1,1 -${2 * r},0"/></defs>
+              <path class="ring-band" fill-rule="evenodd" d="${band}"/>
+              <g class="ring-label">${ringLabel(role.map((w) => w.toUpperCase()), id)}</g>
             </svg>
             <img class="member-photo" src="${ctx.asset(`/images/team/${m.photo}.webp`)}" width="${m.size}" height="${m.size}" loading="lazy" decoding="async" alt="${m.name}">
           </div>
