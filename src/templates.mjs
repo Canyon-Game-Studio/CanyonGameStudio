@@ -2,7 +2,7 @@
 // Page templates. Each function returns a full HTML string.
 // `ctx` comes from tools/build.mjs: { asset(path) -> path?v=hash, demoLive, today }
 // ============================================================================
-import { SITE, LANGS, T, GAMES, PRIVACY, utm } from "./content.mjs";
+import { SITE, LANGS, T, GAMES, PRIVACY, TEAM, utm } from "./content.mjs";
 
 // ---------- helpers ----------
 const esc = (s) => String(s)
@@ -244,6 +244,26 @@ function keyArtPicture(ctx, g, lang, { sizes, eager = false, cls = "" }) {
         </picture>`;
 }
 
+// One team member: round photo inside a spinning "stamp" ring that spells the
+// role, then the name and the role as tapes. The ring is decoration only.
+function teamMember(ctx, lang, m) {
+  const role = m[lang];
+  const ringText = `${role.join(" · ").toUpperCase()}  ✦  `;
+  const reps = Math.max(2, Math.round(44 / ringText.length));
+  return `<li class="member${m.founder ? " member-founder" : ""}">
+          <div class="member-badge">
+            <svg class="member-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs><path id="ring-${m.photo}" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+              <circle cx="100" cy="100" r="99"/>
+              <text><textPath href="#ring-${m.photo}" textLength="527" lengthAdjust="spacing">${ringText.repeat(reps)}</textPath></text>
+            </svg>
+            <img class="member-photo" src="${ctx.asset(`/images/team/${m.photo}.webp`)}" width="${m.size}" height="${m.size}" loading="lazy" decoding="async" alt="${m.name}">
+          </div>
+          <h4 class="member-name">${m.name}</h4>
+          <p class="member-role">${role.map((r) => `<span>${r}</span>`).join("")}</p>
+        </li>`;
+}
+
 // ---------- home ----------
 export function home(ctx, lang) {
   const t = T[lang];
@@ -315,6 +335,16 @@ export function home(ctx, lang) {
         <h3>${h}</h3>
         <p>${p}</p>
       </div>`).join("\n      ")}
+    </div>
+
+    <div class="team">
+      <div class="team-head">
+        <div class="kicker">${t.team_kicker}</div>
+        <h3>${t.team_title}</h3>
+      </div>
+      <ul class="team-grid">
+        ${TEAM.map((m) => teamMember(ctx, lang, m)).join("\n        ")}
+      </ul>
     </div>
   </div>
 </section>

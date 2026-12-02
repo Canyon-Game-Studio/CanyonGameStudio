@@ -56,6 +56,8 @@ export const T = {
       ["Rooted in Nature", "Our name comes from the canyons of our hometown. That love for wild, vast landscapes runs through everything, a sense of adventure and exploration in every world we build."],
       ["Our Mission", "To create games that let more people have fun with their friends, the same way we always have. Bringing people together, one match at a time."],
     ],
+    team_kicker: "The Crew",
+    team_title: "Meet the Team",
     manifesto_kicker: "Manifesto",
     manifesto_title: "GAMES ARE<br/>BETTER<br/>WITH FRIENDS.",
     manifesto_body: "Born in the canyons of southern Brazil, where two friends turned game nights into a career. We believe in cooperative games, the ones you finish screaming on Discord at 3 AM, with someone saying \"one more round.\"",
@@ -138,6 +140,8 @@ export const T = {
       ["Raízes na Natureza", "Nosso nome vem dos canyons da nossa cidade. Esse amor por paisagens vastas e selvagens atravessa tudo, um senso de aventura e exploração em cada mundo que criamos."],
       ["Nossa Missão", "Criar jogos que permitam que mais pessoas se divirtam com seus amigos, do jeito que sempre fizemos. Unindo as pessoas, uma partida de cada vez."],
     ],
+    team_kicker: "A Equipe",
+    team_title: "Quem Faz os Jogos",
     manifesto_kicker: "Manifesto",
     manifesto_title: "JOGOS SÃO<br/>MELHORES<br/>COM AMIGOS.",
     manifesto_body: "Nascemos nos canyons do sul do Brasil, onde dois amigos transformaram noites de jogos em carreira. Acreditamos em games cooperativos, os que você termina gritando no Discord às 3 da manhã, com alguém dizendo \"só mais uma partida\".",
@@ -201,6 +205,21 @@ export const T = {
 // `home: false` keeps a game off the home page (cards, marquee, structured
 // data), the footer and the "More games" lists; its own page still builds.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Team (home page, "Who We Are"). Photos: images/team/<file>.webp, square,
+// up to 400x400. `founder` paints the role badge orange.
+// ---------------------------------------------------------------------------
+export const TEAM = [
+  { name: "Lucas Brum", photo: "lucas-brum", size: 400, founder: true,
+    en: ["Co-Founder", "CEO"], pt: ["Cofundador", "CEO"] },
+  { name: "Luiz Aoki", photo: "luiz-aoki", size: 400, founder: true,
+    en: ["Co-Founder", "CTO"], pt: ["Cofundador", "CTO"] },
+  { name: "Vitor Ximenez", photo: "vitor-ximenez", size: 200,
+    en: ["Art Director"], pt: ["Diretor de Arte"] },
+  { name: "Larissa Medeiros", photo: "larissa-medeiros", size: 400,
+    en: ["Environment Artist"], pt: ["Artista de Cenários"] },
+];
+
 export const GAMES = [
   {
     slug: "trash-party",
