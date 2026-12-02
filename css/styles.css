@@ -196,7 +196,7 @@ body::after{
 }
 .member:nth-child(odd) .member-badge{ --ring-bg: var(--orange); --ring-fg: var(--ink); }
 .member-ring{
-  position:absolute; inset:0; width:100%; height:100%; overflow:visible;
+  position:absolute; inset:0; width:100%; height:100%; overflow:visible; z-index:1;
 }
 .ring-band{ fill: var(--ring-bg); }
 /* only the words turn; the worn band stays put, like a real stamp */
@@ -206,10 +206,11 @@ body::after{
 }
 .ring-label text{
   font-family:'JetBrains Mono', monospace;
-  font-size:9.5px; font-weight:700; dominant-baseline:central;
+  font-size:10px; font-weight:700; dominant-baseline:central;
 }
 .member-photo{
-  position:absolute; inset:11%; width:78%; height:78%;
+  /* tucked under the band (inner edge ~77/100) so no gap shows, even in the notches */
+  position:absolute; inset:8.5%; width:83%; height:83%; z-index:0;
   border-radius:50%; object-fit:cover; display:block;
   background: var(--espresso);
   transition: transform .45s cubic-bezier(.22,1,.36,1);

@@ -257,7 +257,7 @@ function keyArtPicture(ctx, g, lang, { sizes, eager = false, cls = "" }) {
 // edge (like the logo) and the role running around it, split by the canyon
 // mountain from the marquee. Everything is computed here, so the page ships
 // plain SVG. Geometry is in a 200x200 viewBox.
-const RING = { out: 98, in: 82, text: 90, font: 9.5, adv: 0.6 * 9.5 + 2.2, icon: 20 };
+const RING = { out: 98, in: 77, text: 87.5, font: 10, adv: 0.6 * 10 + 2.2, icon: 21 };
 const MOUNTAIN_PATH = "M2 34 L10 18 L14 24 L20 8 L26 22 L32 14 L38 34 Z";
 const f1 = (n) => Math.round(n * 10) / 10;
 
@@ -308,7 +308,7 @@ function ringLabel(words, id) {
     d += len;
     const mid = d + (RING.icon * k) / 2, th = Math.PI + mid / RING.text;
     const x = 100 + RING.text * Math.cos(th), y = 100 + RING.text * Math.sin(th);
-    icons.push(`<path d="${MOUNTAIN_PATH}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1((th * 180) / Math.PI + 90)}) scale(.27) translate(-20 -21)"/>`);
+    icons.push(`<path d="${MOUNTAIN_PATH}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1((th * 180) / Math.PI + 90)}) scale(.29) translate(-20 -21)"/>`);
     d += RING.icon * k;
   }
   return texts.join("") + icons.join("");
