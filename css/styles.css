@@ -169,15 +169,15 @@ body::after{
 }
 .team-grid{
   list-style:none; display:grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap:2px; background: var(--ink); border:2px solid var(--ink);
+  gap:48px 24px; margin-top:12px;
 }
 .member{
-  background: var(--paper); padding:36px 20px 30px; min-width:0;
+  min-width:0;
   display:flex; flex-direction:column; align-items:center; text-align:center;
 }
 .member-badge{
   --ring-bg: var(--ink); --ring-fg: var(--bone);
-  position:relative; width:min(220px, 100%); aspect-ratio:1/1; margin-bottom:22px;
+  position:relative; width:min(290px, 100%); aspect-ratio:1/1; margin-bottom:24px;
 }
 .member-founder .member-badge{ --ring-bg: var(--orange); --ring-fg: var(--ink); }
 .member-ring{
@@ -192,7 +192,7 @@ body::after{
 .member-photo{
   position:absolute; inset:16.5%; width:67%; height:67%;
   border-radius:50%; object-fit:cover; display:block;
-  border:3px solid var(--paper); box-shadow: 0 0 0 2px var(--ink);
+  border:3px solid var(--bone); box-shadow: 0 0 0 2px var(--ink);
   background: var(--espresso);
   transition: transform .45s cubic-bezier(.22,1,.36,1);
 }
@@ -209,7 +209,6 @@ body::after{
   text-transform:uppercase; padding:5px 10px;
   border:1px solid var(--ink); color: var(--ink);
 }
-.member-founder .member-role span{ background: var(--orange); border-color: var(--orange); }
 @keyframes ringSpin{ to{ transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce){
   .member-ring{ animation:none; }
@@ -217,7 +216,7 @@ body::after{
 }
 @media (max-width: 1100px){ .team-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px){
-  .member{ padding:26px 10px 22px; }
+  .team-grid{ gap:36px 12px; }
   .member-name{ font-size:17px; }
   .member-role span{ font-size:9px; letter-spacing:.1em; padding:4px 7px; }
 }
