@@ -201,25 +201,25 @@ export const T = {
 };
 
 // ---------------------------------------------------------------------------
+// Team (home page, "Who We Are"). Photos: images/team/<file>.webp, square,
+// up to 400x400. Stamps alternate orange / black in this order.
+// ---------------------------------------------------------------------------
+export const TEAM = [
+  { name: "Lucas Brum", photo: "lucas-brum", size: 400,
+    en: ["Co-Founder", "CEO"], pt: ["Cofundador", "CEO"] },
+  { name: "Luiz Aoki", photo: "luiz-aoki", size: 400,
+    en: ["Co-Founder", "CTO"], pt: ["Cofundador", "CTO"] },
+  { name: "Larissa Medeiros", photo: "larissa-medeiros", size: 400,
+    en: ["Environment Artist"], pt: ["Artista de Cenários"] },
+  { name: "Vitor Ximenez", photo: "vitor-ximenez", size: 200,
+    en: ["Art Director"], pt: ["Diretor de Arte"] },
+];
+
+// ---------------------------------------------------------------------------
 // Games. `card` = home page card, everything else = the game's own page.
 // `home: false` keeps a game off the home page (cards, marquee, structured
 // data), the footer and the "More games" lists; its own page still builds.
 // ---------------------------------------------------------------------------
-// ---------------------------------------------------------------------------
-// Team (home page, "Who We Are"). Photos: images/team/<file>.webp, square,
-// up to 400x400. `founder` paints the role badge orange.
-// ---------------------------------------------------------------------------
-export const TEAM = [
-  { name: "Lucas Brum", photo: "lucas-brum", size: 400, founder: true,
-    en: ["Co-Founder", "CEO"], pt: ["Cofundador", "CEO"] },
-  { name: "Luiz Aoki", photo: "luiz-aoki", size: 400, founder: true,
-    en: ["Co-Founder", "CTO"], pt: ["Cofundador", "CTO"] },
-  { name: "Vitor Ximenez", photo: "vitor-ximenez", size: 200,
-    en: ["Art Director"], pt: ["Diretor de Arte"] },
-  { name: "Larissa Medeiros", photo: "larissa-medeiros", size: 400,
-    en: ["Environment Artist"], pt: ["Artista de Cenários"] },
-];
-
 export const GAMES = [
   {
     slug: "trash-party",

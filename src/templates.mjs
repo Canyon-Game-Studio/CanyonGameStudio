@@ -22,6 +22,8 @@ const ext = (t, href, inner, attrs = "") =>
 
 const STEAM_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.98 2C6.5 2 2.01 6.2 1.55 11.55l5.36 2.21a3.03 3.03 0 0 1 1.72-.53l2.39-3.46v-.05a4.04 4.04 0 1 1 4.04 4.04h-.1l-3.41 2.43c0 .05.01.1.01.15a3.04 3.04 0 0 1-6.03.5l-3.83-1.58A10 10 0 1 0 11.98 2m-4.7 15.16.83.34a2.29 2.29 0 0 0 3-1.24 2.29 2.29 0 0 0-2.12-3.17l.9.37a1.68 1.68 0 1 1-1.29 3.11zm10.47-7.42a2.7 2.7 0 1 0-5.39 0 2.7 2.7 0 0 0 5.39 0m-4.72 0a2.03 2.03 0 1 1 4.05 0 2.03 2.03 0 0 1-4.05 0"/></svg>`;
 const INSTA_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>`;
+const LINKEDIN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg>`;
+const MAIL_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>`;
 const MOUNTAIN = `<span class="mq-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 34 L10 18 L14 24 L20 8 L26 22 L32 14 L38 34 Z" fill="currentColor"/></svg></span>`;
 const CANYON_BG = `<svg class="canyon-bg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M0 400 L150 280 L280 320 L400 200 L540 260 L680 160 L820 220 L960 140 L1100 200 L1240 130 L1400 210 L1600 170 L1600 500 L0 500 Z" fill="#F0660A"/>
@@ -134,6 +136,12 @@ function nav(ctx, lang, alternates, isHome) {
       <a href="${alt.en}" hreflang="en" lang="en" data-lang="en" aria-label="English"${cur("en")}>EN</a>
       <a href="${alt.pt}" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-label="Português (Brasil)"${cur("pt")}>PT</a>
     </div>
+  </div>
+  <div class="nav-social">
+    ${ext(t, utm(SITE.steamDeveloper, "nav", "steam"), `${STEAM_ICON}<span class="sr-only">Steam</span>`, `title="Steam"`)}
+    ${ext(t, SITE.instagram, `${INSTA_ICON}<span class="sr-only">Instagram</span>`, `title="Instagram"`)}
+    ${ext(t, SITE.linkedin, `${LINKEDIN_ICON}<span class="sr-only">LinkedIn</span>`, `title="LinkedIn"`)}
+    <a href="mailto:${SITE.email}" title="${SITE.email}">${MAIL_ICON}<span class="sr-only">E-mail: ${SITE.email}</span></a>
   </div>
 </nav>`;
 }
@@ -313,7 +321,7 @@ function teamMember(ctx, lang, m) {
   const id = `ring-${m.photo}`, rand = rng(m.photo);
   const band = roughCircle(rand, RING.out, 1, 11, false) + roughCircle(rand, RING.in, -1, 6, true);
   const r = RING.text;
-  return `<li class="member${m.founder ? " member-founder" : ""}">
+  return `<li class="member">
           <div class="member-badge">
             <svg class="member-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
               <defs><path id="${id}" d="M100,100 m-${r},0 a${r},${r} 0 1,1 ${2 * r},0 a${r},${r} 0 1,1 -${2 * r},0"/></defs>
