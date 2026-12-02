@@ -202,16 +202,16 @@ export const T = {
 
 // ---------------------------------------------------------------------------
 // Team (home page, "Who We Are"). Photos: images/team/<file>.webp, square,
-// up to 400x400. Stamps alternate orange / black in this order.
+// up to 480x480. Stamps alternate orange / black in this order.
 // ---------------------------------------------------------------------------
 export const TEAM = [
-  { name: "Lucas Brum", photo: "lucas-brum", size: 400,
+  { name: "Lucas Brum", photo: "lucas-brum", size: 480,
     en: ["Co-Founder", "CEO"], pt: ["Cofundador", "CEO"] },
-  { name: "Luiz Aoki", photo: "luiz-aoki", size: 400,
+  { name: "Luiz Aoki", photo: "luiz-aoki", size: 480,
     en: ["Co-Founder", "CTO"], pt: ["Cofundador", "CTO"] },
-  { name: "Larissa Medeiros", photo: "larissa-medeiros", size: 400,
+  { name: "Larissa Medeiros", photo: "larissa-medeiros", size: 480,
     en: ["Environment Artist"], pt: ["Artista de Cenários"] },
-  { name: "Vitor Ximenez", photo: "vitor-ximenez", size: 200,
+  { name: "Vitor Ximenez", photo: "vitor-ximenez", size: 250,
     en: ["Art Director"], pt: ["Diretor de Arte"] },
 ];
 
