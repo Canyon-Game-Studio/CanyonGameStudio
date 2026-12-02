@@ -74,18 +74,18 @@ body::after{
 }
 .nav-links .lang-toggle a[aria-current="true"]{ background: var(--orange); color: var(--ink); }
 .nav-links{ margin-left:auto; }
-/* social icons: small orange squares, echoing the logo square on the left */
+/* social icons: small bone squares that turn orange like the logo square */
 .nav-social{
   display:flex; align-items:center; gap:6px;
   margin-left:18px; padding-left:18px; border-left:1px solid rgba(242,236,227,.18);
 }
 .nav-social a{
   width:30px; height:30px; display:grid; place-items:center; flex:none;
-  background: var(--orange); color: var(--ink); border-radius:2px;
+  background: var(--bone); color: var(--ink); border-radius:2px;
   transition: background .15s, color .15s, transform .15s;
 }
-.nav-social svg{ width:15px; height:15px; display:block; }
-.nav-social a:hover, .nav-social a:focus-visible{ background: var(--bone); color: var(--ink); transform: translateY(-2px); }
+.nav-social svg{ width:17px; height:17px; display:block; }
+.nav-social a:hover, .nav-social a:focus-visible{ background: var(--orange); color: var(--ink); transform: translateY(-2px); }
 .nav-social a:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
 @media (prefers-reduced-motion: reduce){ .nav-social a:hover{ transform:none; } }
 
