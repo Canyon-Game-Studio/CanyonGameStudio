@@ -655,7 +655,7 @@ ${media}
     </div>
   </div>
   ${marquee(Array(4).fill(g.name.toUpperCase()))}
-</section>
+</section>${others.length ? `
 
 <!-- ============ MORE GAMES ============ -->
 <section class="games g-more" aria-labelledby="more-h">
@@ -667,7 +667,7 @@ ${media}
       ${others.map(miniCard).join("\n      ")}
     </div>
   </div>
-</section>`;
+</section>` : ""}`;
 
   return layout(ctx, {
     lang,
