@@ -51,11 +51,6 @@ export const T = {
     chips: ["CO-OP", "INDIE", "HORROR", "PARTY"],
     about_title: "FROM THE<br/>CANYONS.",
     about_lead: "Canyon Game Studio was founded by <b>two friends</b> who have known each other since their school days. What started as a dream, to build games together someday, slowly took shape over the years into the studio it is now.",
-    values: [
-      ["Built for Friends", "Every game we make is cooperative at its heart. We design for shared moments, the laughter, the panic, the teamwork that only happens when you're playing side by side."],
-      ["Rooted in Nature", "Our name comes from the canyons of our hometown. That love for wild, vast landscapes runs through everything, a sense of adventure and exploration in every world we build."],
-      ["Our Mission", "To create games that let more people have fun with their friends, the same way we always have. Bringing people together, one match at a time."],
-    ],
     team_kicker: "The Crew",
     team_title: "Meet the Team",
     manifesto_kicker: "Manifesto",
@@ -135,11 +130,6 @@ export const T = {
     chips: ["CO-OP", "INDIE", "TERROR", "PARTY"],
     about_title: "DOS<br/>CANYONS.",
     about_lead: "O Canyon Game Studio nasceu de <b>dois amigos</b> que se conhecem desde os tempos de escola. O que começou como um sonho, criar jogos juntos algum dia, foi tomando forma ao longo dos anos até virar o estúdio que é hoje.",
-    values: [
-      ["Feito para Amigos", "Todo jogo que fazemos é cooperativo em essência. Projetamos para momentos compartilhados, as risadas, o pânico, o trabalho em equipe que só acontece jogando lado a lado."],
-      ["Raízes na Natureza", "Nosso nome vem dos canyons da nossa cidade. Esse amor por paisagens vastas e selvagens atravessa tudo, um senso de aventura e exploração em cada mundo que criamos."],
-      ["Nossa Missão", "Criar jogos que permitam que mais pessoas se divirtam com seus amigos, do jeito que sempre fizemos. Unindo as pessoas, uma partida de cada vez."],
-    ],
     team_kicker: "A Equipe",
     team_title: "Quem Faz os Jogos",
     manifesto_kicker: "Manifesto",

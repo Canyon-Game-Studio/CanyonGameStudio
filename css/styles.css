@@ -172,7 +172,7 @@ body::after{
 .value-card p{ font-size:16px; line-height:1.55; opacity:.78; }
 
 /* ---- team: round photos inside a spinning stamp ring that spells the role ---- */
-.team{ margin-top:72px; }
+.team{ margin-top:40px; }
 .team-head{ margin-bottom:28px; }
 .team-head .kicker{
   font-family:'JetBrains Mono'; font-size:11px; letter-spacing:.2em;

@@ -401,13 +401,6 @@ export function home(ctx, lang) {
 
     <p class="about-lead">${t.about_lead}</p>
 
-    <div class="about-cols">
-      ${t.values.map(([h, p]) => `<div class="value-card">
-        <h3>${h}</h3>
-        <p>${p}</p>
-      </div>`).join("\n      ")}
-    </div>
-
     <div class="team">
       <div class="team-head">
         <div class="kicker">${t.team_kicker}</div>
